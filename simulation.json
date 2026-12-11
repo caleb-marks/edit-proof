@@ -1,0 +1,311 @@
+{
+  "install": [
+    {
+      "agent": "1",
+      "elapsed": 30.3,
+      "installed": true,
+      "matched": true,
+      "reused": false
+    },
+    {
+      "agent": "2",
+      "elapsed": 22.4,
+      "installed": true,
+      "matched": true,
+      "reused": false
+    },
+    {
+      "agent": "3",
+      "elapsed": 20.29,
+      "installed": true,
+      "matched": true,
+      "reused": false
+    },
+    {
+      "agent": "4",
+      "elapsed": 19.904,
+      "installed": true,
+      "matched": true,
+      "reused": false
+    },
+    {
+      "agent": "5",
+      "elapsed": 16.596,
+      "installed": true,
+      "matched": true,
+      "reused": false
+    }
+  ],
+  "trials": [
+    {
+      "agent": "1",
+      "order": 1,
+      "arm": "skill",
+      "id": "C19",
+      "answer": 0,
+      "elapsed": 1.987,
+      "correct": true
+    },
+    {
+      "agent": "1",
+      "order": 2,
+      "arm": "skill",
+      "id": "B13",
+      "answer": 1,
+      "elapsed": 1.798,
+      "correct": true
+    },
+    {
+      "agent": "1",
+      "order": 3,
+      "arm": "work",
+      "id": "C28",
+      "answer": 1,
+      "elapsed": 2.3,
+      "correct": true
+    },
+    {
+      "agent": "1",
+      "order": 4,
+      "arm": "plain",
+      "id": "B23",
+      "answer": 1,
+      "elapsed": 2.32,
+      "correct": true
+    },
+    {
+      "agent": "1",
+      "order": 5,
+      "arm": "plain",
+      "id": "D12",
+      "answer": 1,
+      "elapsed": 2.106,
+      "correct": true
+    },
+    {
+      "agent": "1",
+      "order": 6,
+      "arm": "work",
+      "id": "B15",
+      "answer": 0,
+      "elapsed": 1.917,
+      "correct": true
+    },
+    {
+      "agent": "2",
+      "order": 1,
+      "arm": "skill",
+      "id": "B03",
+      "answer": 1,
+      "elapsed": 2.141,
+      "correct": true
+    },
+    {
+      "agent": "2",
+      "order": 2,
+      "arm": "work",
+      "id": "C19",
+      "answer": 0,
+      "elapsed": 2.181,
+      "correct": true
+    },
+    {
+      "agent": "2",
+      "order": 3,
+      "arm": "plain",
+      "id": "C28",
+      "answer": 1,
+      "elapsed": 1.966,
+      "correct": true
+    },
+    {
+      "agent": "2",
+      "order": 4,
+      "arm": "skill",
+      "id": "A14",
+      "answer": 0,
+      "elapsed": 1.885,
+      "correct": true
+    },
+    {
+      "agent": "2",
+      "order": 5,
+      "arm": "plain",
+      "id": "B15",
+      "answer": 0,
+      "elapsed": 1.86,
+      "correct": true
+    },
+    {
+      "agent": "2",
+      "order": 6,
+      "arm": "work",
+      "id": "B13",
+      "answer": 1,
+      "elapsed": 1.972,
+      "correct": true
+    },
+    {
+      "agent": "3",
+      "order": 1,
+      "arm": "work",
+      "id": "A14",
+      "answer": 0,
+      "elapsed": 1.907,
+      "correct": true
+    },
+    {
+      "agent": "3",
+      "order": 2,
+      "arm": "plain",
+      "id": "B13",
+      "answer": 1,
+      "elapsed": 1.955,
+      "correct": true
+    },
+    {
+      "agent": "3",
+      "order": 3,
+      "arm": "skill",
+      "id": "B04",
+      "answer": 1,
+      "elapsed": 1.812,
+      "correct": true
+    },
+    {
+      "agent": "3",
+      "order": 4,
+      "arm": "plain",
+      "id": "C19",
+      "answer": 0,
+      "elapsed": 2.702,
+      "correct": true
+    },
+    {
+      "agent": "3",
+      "order": 5,
+      "arm": "skill",
+      "id": "C30",
+      "answer": 0,
+      "elapsed": 1.724,
+      "correct": true
+    },
+    {
+      "agent": "3",
+      "order": 6,
+      "arm": "work",
+      "id": "B03",
+      "answer": 1,
+      "elapsed": 1.681,
+      "correct": true
+    },
+    {
+      "agent": "4",
+      "order": 1,
+      "arm": "skill",
+      "id": "D12",
+      "answer": 1,
+      "elapsed": 1.939,
+      "correct": true
+    },
+    {
+      "agent": "4",
+      "order": 2,
+      "arm": "skill",
+      "id": "B23",
+      "answer": 1,
+      "elapsed": 2.649,
+      "correct": true
+    },
+    {
+      "agent": "4",
+      "order": 3,
+      "arm": "work",
+      "id": "C30",
+      "answer": 0,
+      "elapsed": 1.915,
+      "correct": true
+    },
+    {
+      "agent": "4",
+      "order": 4,
+      "arm": "work",
+      "id": "B04",
+      "answer": 1,
+      "elapsed": 1.735,
+      "correct": true
+    },
+    {
+      "agent": "4",
+      "order": 5,
+      "arm": "plain",
+      "id": "A14",
+      "answer": 0,
+      "elapsed": 1.97,
+      "correct": true
+    },
+    {
+      "agent": "4",
+      "order": 6,
+      "arm": "plain",
+      "id": "B03",
+      "answer": 1,
+      "elapsed": 1.892,
+      "correct": true
+    },
+    {
+      "agent": "5",
+      "order": 1,
+      "arm": "skill",
+      "id": "C28",
+      "answer": 1,
+      "elapsed": 1.759,
+      "correct": true
+    },
+    {
+      "agent": "5",
+      "order": 2,
+      "arm": "plain",
+      "id": "B04",
+      "answer": 1,
+      "elapsed": 2.114,
+      "correct": true
+    },
+    {
+      "agent": "5",
+      "order": 3,
+      "arm": "skill",
+      "id": "B15",
+      "answer": 0,
+      "elapsed": 2.443,
+      "correct": true
+    },
+    {
+      "agent": "5",
+      "order": 4,
+      "arm": "plain",
+      "id": "C30",
+      "answer": 0,
+      "elapsed": 1.88,
+      "correct": true
+    },
+    {
+      "agent": "5",
+      "order": 5,
+      "arm": "work",
+      "id": "D12",
+      "answer": 1,
+      "elapsed": 1.914,
+      "correct": true
+    },
+    {
+      "agent": "5",
+      "order": 6,
+      "arm": "work",
+      "id": "B23",
+      "answer": 1,
+      "elapsed": 2.874,
+      "correct": true
+    }
+  ]
+}

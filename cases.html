@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Edit Proof · Judge a real case</title>
+<style>
+:root{--ink:#192841;--soft:#4b5d73;--paper:#faf9f5;--blue:#234bba;--rule:#d8dce1;--ice:#e6edff;--gold:#ffe394}
+*{box-sizing:border-box}
+body{max-width:1140px;margin:auto;padding:0 30px 22px;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+[hidden]{display:none!important}
+header,nav,.row,footer,.brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{padding:20px 0;border-bottom:1px solid var(--rule)}
+.brand{font-weight:750;font-size:21px;letter-spacing:-.6px;gap:10px}
+nav{gap:24px}
+a{color:var(--blue);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid #b8c5d5;background:white;min-height:44px;padding:8px 15px;border-radius:9px;font-weight:650;font-size:15px}
+button[aria-pressed=true],.main{background:var(--blue);border-color:var(--blue);color:white}
+button:hover,a:hover{filter:brightness(.86)}
+:focus-visible{outline:3px solid #a94700;outline-offset:4px}
+h1,h2,p,figure{margin:0}
+h1{font:normal clamp(38px,5.5vw,68px)/1.08 Georgia,serif;letter-spacing:-.045em;margin:9px 0 10px}
+h2{font-size:clamp(20px,2.25vw,28px);line-height:1.25;letter-spacing:-.03em}
+.intro{margin:25px 0 20px}
+.intro p,.muted{color:var(--soft);font-size:17px}
+.kicker{font:700 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:13px 0 16px}
+.card{border:1px solid var(--rule);border-radius:16px;background:white;box-shadow:0 3px 3px #1d294107;min-width:0;padding:20px 23px 17px}
+.proposal{border:1.5px solid var(--blue)}
+.card p{font:clamp(21px,2.35vw,30px)/1.55 Georgia,serif;letter-spacing:-.02em;margin:14px 0}
+.tag{font-size:13px;color:var(--soft);font-weight:650}
+mark{background:var(--gold);color:var(--ink);box-shadow:0 0 0 2px var(--gold);border-radius:1px}
+body{max-width:1100px}
+header a.brand{color:var(--ink);font-weight:750;text-decoration:none}
+select{border:1px solid #9daec6;background:white;min-height:44px;max-width:100%;font:inherit;color:inherit;border-radius:8px;padding:5px 12px}
+label{font-weight:650}
+.caseNav,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.caseNav{margin:20px 0}
+.caseNav button{margin-left:auto}
+input,button,select{touch-action:manipulation}
+#pair h1{font-size:clamp(35px,5vw,53px)}
+.card p{font-size:clamp(21px,2vw,26px);line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.choice{color:var(--blue);border-color:var(--blue);padding:12px 20px}
+.choice[aria-pressed=true]{background:var(--blue);color:white}
+.choice:disabled{cursor:auto;filter:none;opacity:1}
+.choice[aria-pressed=false]{background:transparent;color:var(--soft);border-color:var(--rule)}
+.actions{margin:18px 0}
+#answer{background:var(--ink);color:white;border-radius:14px;padding:18px 22px}
+#ref{color:var(--gold)}
+#explain{margin-top:6px;max-width:71ch}
+#models{margin:21px 0 10px}
+#summary{margin-bottom:9px}
+#dataState,#note,footer{font-size:14px;color:var(--soft)}
+table{width:100%;text-align:left;border-collapse:collapse;background:white;font-size:15px;table-layout:fixed}
+th,td{padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th{font-weight:620}
+thead th{background:var(--ice)}
+td small{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+td span{font-weight:600}
+td span+small{margin-left:10px}
+th small{font-size:13px;font-weight:400}
+tr[data-candidate]{background:#f0f4ff}
+#note{margin-top:8px}
+#again{margin:15px 0 0}
+footer{border-top:1px solid var(--rule);margin-top:22px;padding-top:15px}
+@media(max-width:770px){
+body{padding:0 15px 15px}
+header{padding:12px 0}nav{gap:10px}header a.brand{font-size:18px}nav a{font-size:14px}
+.caseNav{gap:5px;margin:13px 0}.caseNav label{flex-basis:100%}
+#pair h1{font-size:33px}.intro{margin:12px 0 13px}.intro p{font-size:16px}
+.grid{grid-template-columns:1fr;gap:10px}.card{padding:12px 15px}.card p{margin:6px 0;font-size:20px}
+.choice{padding:8px 10px;flex:1}.actions{gap:6px;margin:12px 0}
+#answer{padding:15px}#answer button{margin:4px 0}
+table{font-size:14px}thead th{font-size:13px}
+th,td{padding:8px 5px;overflow-wrap:anywhere}
+td small,th small{display:block}td span+small{margin-left:0}
+#case{max-width:calc(100% - 84px)}.caseNav button{padding:7px 9px}
+}
+@media(max-width:400px){.brand svg{width:29px}header{gap:7px}#case{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html" class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#234bba"/><path d="M8 10h20M8 18h8M8 26h7" stroke="white" stroke-width="2.7" stroke-linecap="round"/><path d="M19 23l3 3 7-9" fill="none" stroke="#ffe394" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Edit Proof</a>
+<nav aria-label="Tools"><a href="index.html">Walkthrough</a><a href="https://github.com/caleb-marks/edit-proof/blob/main/RESULTS.md" target="_blank" rel="noopener noreferrer">Results ↗</a></nav>
+</header>
+<main>
+<noscript>Enable JavaScript to load the benchmark pairs.</noscript>
+<p id="loading" role="status">Loading the 120 benchmark pairs…</p>
+<section id="pair" hidden>
+<div class="caseNav">
+<label for="case">Case</label>
+<select id="case"></select>
+<button id="next">Next →</button>
+</div>
+<div class="intro">
+<div class="kicker">Blind review · Synthetic workplace writing</div>
+<h1 id="heading" tabindex="-1">Did the meaning change?</h1>
+<p>Ignore tone. Check the facts, roles, conditions and promises. Pick an answer to reveal the reference and model decisions.</p>
+</div>
+<div class="grid">
+<article class="card"><div class="kicker">Original</div><p id="before"></p></article>
+<article class="card proposal"><div class="kicker">Rewrite</div><p id="after"></p></article>
+</div>
+<div class="actions" role="group" aria-label="Your judgment">
+<button class="choice" id="preserved">Same meaning</button>
+<button class="choice" id="changed">Meaning changed</button>
+</div>
+<section id="reveal" hidden>
+<div id="answer" tabindex="-1" aria-labelledby="ref">
+<div class="row"><h2 id="ref"></h2><span id="match"></span></div>
+<p id="explain"></p>
+</div>
+<div id="models">
+<h2>How the models voted</h2>
+<p id="dataState" role="status"></p>
+</div>
+<div id="details" hidden>
+<p id="summary"></p>
+<table aria-label="Recorded classifications and elapsed seconds for this case">
+<thead><tr><th scope="col">Review method</th><th scope="col">Qwen3 <small>4B Instruct</small></th><th scope="col">Qwen3.5 <small>9B</small></th></tr></thead>
+<tbody id="votes"></tbody>
+</table>
+<p id="note">“Miss” means a changed fact went unflagged. “False alarm” means a faithful rewrite was flagged. Times cover the recorded local calls. Each method uses the same binary question. Compare the 2 role rows to isolate the effect of extra questions.</p>
+</div>
+<button id="again" class="main">Judge another case →</button>
+</section>
+</section>
+</main>
+<footer>
+<span>AI-authored reference labels. Your decision stays in this tab.</span>
+<a href="https://github.com/caleb-marks/edit-proof/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">Study design ↗</a>
+</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const groups={A:'Fees & eligibility',B:'Dates & limits',C:'Who does what',D:'Promises & estimates'};
+const models=['qwen3:4b-instruct','qwen3.5:9b'];
+const methods=new Map([['plain','No skill'],['semdiff','Semdiff guidance'],['work','Work Humanizer audit'],['roles','Roles only'],['skill','Roles + questions']]);
+const cases=new Map(),votes=new Map();
+const key=(id,m,a)=>[id,m,a].join('|');
+let state='Loading model decisions…';
+const item=() => cases.get($('case').value);
+function node(tag,text){
+ const n=document.createElement(tag);
+ n.textContent=text;
+ return n;
+}
+async function local(file){
+ const response=await fetch(file,{mode:'same-origin',credentials:'omit',redirect:'error'});
+ if(!response.ok)throw Error('Local file unavailable');
+ return response.text();
+}
+function showCase(){
+ const c=item();
+ $('reveal').hidden=true;
+ $('before').textContent=c.before;
+ $('after').textContent=c.after;
+ for(const id of ['preserved','changed']){
+  $(id).disabled=false;
+  $(id).removeAttribute('aria-pressed');
+ }
+}
+function next(){
+ const menu=$('case');
+ menu.selectedIndex=(menu.selectedIndex+1)%menu.options.length;
+ showCase();
+ $('heading').focus({preventScroll:true});
+ menu.scrollIntoView({block:'start'});
+}
+function showVotes(){
+ const id=$('case').value;
+ $('dataState').textContent=state;
+ $('details').hidden=!votes.size;
+ if(!votes.size)return;
+ const counts=models.map(()=>({available:0,match:0}));
+ $('votes').replaceChildren();
+ for(const [arm,name] of methods){
+  const row=document.createElement('tr');
+  if(arm==='skill')row.dataset.candidate='';
+  const label=node('th',name);
+  label.scope='row';
+  row.append(label);
+  models.forEach((m,i)=>{
+   const record=votes.get(key(id,m,arm));
+   const td=document.createElement('td');
+   if(!record){
+    td.textContent='Pending';
+   }else{
+    counts[i].available++;
+    const token=record.raw.trim();
+    const invalid=record.truncated||!['0','1'].includes(token);
+    const flagged=token==='1';
+    const hit=!invalid&&flagged===item().changed;
+    if(hit)counts[i].match++;
+    const text=invalid?'Invalid':flagged?'Changed':'Same';
+    const status=invalid?'':hit?'Match':flagged?'False alarm':'Miss';
+    const verdict=node('span',text);
+    if(hit||invalid)td.append(verdict);
+    else td.append(node('mark',text));
+    td.append(node('small',(status?status+' · ':'')+record.elapsed.toFixed(2)+' s'));
+   }
+   row.append(td);
+  });
+  $('votes').append(row);
+ }
+ const totals=counts.map((c,i)=>c.available?c.match+' of '+c.available+' on '+(i?'9B':'4B'):null).filter(Boolean);
+ $('summary').textContent=totals.length?'Methods matching the reference on this case — '+totals.join(' and ')+'.':'This case is awaiting model decisions.';
+}
+function decide(changed){
+ const c=item();
+ $('ref').textContent=c.changed?'Reference · Meaning changed':'Reference · Same meaning';
+ $('match').textContent=c.changed===changed?'You matched the reference':'Your judgment differs';
+ $('explain').textContent=c.why;
+ for(const id of ['preserved','changed']){
+  $(id).disabled=true;
+  $(id).setAttribute('aria-pressed',String((id==='changed')===changed));
+ }
+ showVotes();
+ $('reveal').hidden=false;
+ $('answer').focus({preventScroll:true});
+ if($('answer').getBoundingClientRect().bottom>innerHeight)$('answer').scrollIntoView({block:'start'});
+}
+async function loadVotes(){
+ try{
+  const raw=await local('results.jsonl');
+  for(const line of raw.trim().split(/\r?\n/)){
+   if(!line.trim())continue;
+   const row=JSON.parse(line);
+   const index=key(row.id,row.model,row.arm);
+   if(!cases.has(row.id)||!models.includes(row.model)||!methods.has(row.arm)||votes.has(index)||
+      !Number.isFinite(row.elapsed)||row.elapsed<0||typeof row.raw!=='string'||typeof row.truncated!=='boolean')throw Error('Invalid row');
+   votes.set(index,row);
+  }
+  state=votes.size===cases.size*models.length*methods.size?'':'Some decisions are pending. Reload after the run finishes.';
+ }catch{
+  votes.clear();
+  state='Model results are unavailable. You can still compare your answer with every reference.';
+ }
+ if(!$('reveal').hidden)showVotes();
+}
+async function init(){
+ if(location.protocol==='file:'){
+  $('loading').textContent='This page needs a local web server to read the benchmark files. Run “python -m http.server 8000 --bind 127.0.0.1” in the repository, then open http://127.0.0.1:8000/cases.html.';
+  return;
+ }
+ try{
+  const files=await Promise.all(Object.keys(groups).map(g=>local('data/seal'+g+'.json')));
+  files.forEach((data,g)=>{
+   const group=Object.keys(groups)[g],entries=JSON.parse(data);
+   if(entries.length!==30)throw Error('Expected 30 cases');
+   entries.forEach((c,i)=>{
+    if(typeof c.changed!=='boolean'||![c.before,c.after,c.why].every(v=>typeof v==='string'&&v.trim()))throw Error('Invalid case');
+    const id=group+String(i+1).padStart(2,'0');
+    cases.set(id,c);
+    $('case').add(new Option(id+' · '+groups[group],id));
+   });
+  });
+  $('case').selectedIndex=Math.floor(Math.random()*cases.size);
+  $('case').onchange=showCase;
+  $('next').onclick=$('again').onclick=next;
+  $('changed').onclick=()=>decide(true);
+  $('preserved').onclick=()=>decide(false);
+  showCase();
+  $('loading').hidden=true;
+  $('pair').hidden=false;
+  await loadVotes();
+ }catch{
+  $('loading').textContent='The case files could not be loaded. Reload the page or check that all 4 sealed JSON files are in the data folder.';
+ }
+}
+init();
+</script>
+</body>
+</html>
