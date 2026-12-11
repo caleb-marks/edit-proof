@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Edit Proof · Who pays the $25 fee?</title>
+<style>
+:root{--ink:#192841;--soft:#4b5d73;--paper:#faf9f5;--blue:#234bba;--rule:#d8dce1;--ice:#e6edff;--gold:#ffe394}
+*{box-sizing:border-box}
+body{max-width:1140px;margin:auto;padding:0 30px 22px;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+[hidden]{display:none!important}
+header,nav,.row,footer,.bar,.brand,.facts{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{padding:20px 0;border-bottom:1px solid var(--rule)}
+.brand{font-weight:750;font-size:21px;letter-spacing:-.6px;gap:10px}
+nav{gap:24px}
+a{color:var(--blue);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid #b8c5d5;background:white;min-height:44px;padding:8px 15px;border-radius:9px;font-weight:650;font-size:15px}
+button[aria-pressed=true],.main{background:var(--blue);border-color:var(--blue);color:white}
+button:hover,a:hover{filter:brightness(.86)}
+:focus-visible{outline:3px solid #a94700;outline-offset:4px}
+h1,h2,p,figure{margin:0}
+h1{font:normal clamp(38px,5.5vw,68px)/1.08 Georgia,serif;letter-spacing:-.045em;margin:9px 0 10px}
+h2{font-size:clamp(20px,2.25vw,28px);line-height:1.25;letter-spacing:-.03em}
+.intro{margin:25px 0 20px}
+.intro p,.muted{color:var(--soft);font-size:17px}
+.kicker{font:700 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:13px 0 16px}
+.card{border:1px solid var(--rule);border-radius:16px;background:white;box-shadow:0 3px 3px #1d294107;min-width:0;padding:20px 23px 17px}
+.proposal{border:1.5px solid var(--blue)}
+.card p{font:clamp(21px,2.35vw,30px)/1.55 Georgia,serif;letter-spacing:-.02em;margin:14px 0}
+.tag{font-size:13px;color:var(--soft);font-weight:650}
+mark{background:var(--gold);color:var(--ink);box-shadow:0 0 0 2px var(--gold);border-radius:1px}
+.facts{border-top:1px solid var(--rule);padding-top:13px;gap:9px;justify-content:start}
+.facts b{background:var(--ice);border-radius:6px;padding:4px 11px;color:#183f9f}
+.facts span{font-size:14px;color:var(--soft)}
+.facts.pending{visibility:hidden}
+.segment{display:flex;gap:5px;flex-wrap:wrap}
+.segment button{font-size:14px;padding:8px 13px}
+.notice{border-radius:13px;background:var(--ink);color:white;padding:18px 23px;display:flex;align-items:center;gap:20px;min-height:108px}
+.notice p{color:#e0e7f8;margin-top:6px;font-size:16px}
+.number{color:var(--gold);font:normal 38px Georgia;min-width:50px;border-right:1px solid #8494af;padding-right:20px}
+.bar{margin-top:15px;gap:18px;flex-wrap:nowrap}
+.bar button{min-width:90px}
+input[type=range]{accent-color:var(--blue);height:42px;width:100%;min-width:30px;margin:0;cursor:pointer}
+output{font:14px/1 ui-monospace,Consolas,monospace;white-space:nowrap}
+.chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:10px}
+.chapters button{border-radius:0;border:0;border-top:3px solid #cdd5df;text-align:left;padding:8px 0;font-size:14px;font-weight:500;background:transparent;color:var(--soft)}
+.chapters [aria-current=true]{border-color:var(--blue);color:var(--blue);font-weight:700}
+footer{border-top:1px solid var(--rule);margin-top:20px;color:var(--soft);padding-top:14px;font-size:14px}
+textarea{display:block;width:100%;padding:12px;border:1px solid #889ab4;border-radius:8px;resize:vertical;margin-top:8px;min-height:115px;line-height:1.45;background:white}
+label{font-weight:600;min-width:0}
+textarea{font-weight:400}
+ul{padding-left:20px;margin:8px 0 0}
+li+li{margin-top:5px}
+#manualStatus{margin-top:15px;color:var(--blue);font-weight:650}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+#review{margin-top:18px}
+#outcome{margin-top:14px}
+.manualFoot{margin-top:14px}
+@media(min-width:771px) and (max-height:870px){
+ header{padding:11px 0}.intro{margin:14px 0 12px}h1{font-size:52px;margin:5px 0 6px}
+ .card{padding:14px 21px 12px}.card p{margin:7px 0;font-size:clamp(21px,2vw,27px)}
+ .facts{padding-top:8px}.grid{margin:10px 0 12px}.notice{min-height:88px;padding:14px 20px}
+ .bar{margin-top:8px}.chapters{margin-top:5px}footer{margin-top:9px;padding-top:9px}
+}
+@media(max-width:770px){
+body{padding:0 16px 20px}.grid{grid-template-columns:1fr;gap:10px}.card{padding:14px 16px}.card p{margin:8px 0;line-height:1.4}
+header{padding:13px 0}nav{gap:12px}nav a,footer{font-size:13px}h1{font-size:clamp(32px,8vw,48px)}
+.intro{margin:16px 0}.intro p,.muted,.notice p{font-size:15px}.notice{padding:15px;min-height:125px;gap:12px}
+.number{font-size:25px;min-width:0;padding-right:11px}.facts{padding-top:8px;font-size:14px}.facts span{font-size:13px}
+.bar{gap:9px}.bar button{min-width:72px;font-size:14px;padding:7px}.chapters button{font-size:13px}
+output{font-size:12px}.segment{flex:1}.segment button{flex:1;white-space:nowrap;padding:7px}
+}
+@media(max-width:405px){.brand{font-size:18px}.brand svg{width:29px}.number{display:none}nav{gap:9px}nav button{font-size:13px;padding:7px 10px}.tag{font-size:12px}.card p{font-size:20px}}
+@media(forced-colors:active){[aria-pressed=true],button[aria-current=true]{outline:2px solid ButtonText}mark{border-bottom:2px solid MarkText}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#234bba"/><path d="M8 10h20M8 18h8M8 26h7" stroke="white" stroke-width="2.7" stroke-linecap="round"/><path d="M19 23l3 3 7-9" fill="none" stroke="#ffe394" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Edit Proof</div>
+<nav aria-label="Tools">
+<a href="https://github.com/caleb-marks/edit-proof/blob/main/RESULTS.md" target="_blank" rel="noopener noreferrer">Results ↗</a>
+<button id="switch" class="main">Try your text</button>
+</nav>
+</header>
+<main>
+<noscript>Enable JavaScript to run this local demonstration.</noscript>
+<section id="demo" aria-label="Illustrated comparison">
+<div class="intro">
+<div class="kicker">30-second walkthrough · Fictional example</div>
+<h1>Who pays the $25 fee?</h1>
+<p>The writer asked to put guests first and keep the fee policy intact.</p>
+</div>
+<div class="row">
+<div class="segment" role="group" aria-label="Choose an example rewrite">
+<button id="swap" aria-pressed="true">Reversed roles</button>
+<button id="same" aria-pressed="false">Faithful rewrite</button>
+</div>
+<span class="tag" id="count"></span>
+</div>
+<div class="grid">
+<article class="card">
+<div class="row"><span class="kicker">Original</span><span class="tag">Policy</span></div>
+<p id="before"></p>
+<div class="facts" id="factsA"></div>
+</article>
+<article class="card proposal">
+<div class="row"><span class="kicker">Rewrite</span><span class="tag">Guests first</span></div>
+<p id="after"></p>
+<div class="facts" id="factsB"></div>
+</article>
+</div>
+<div class="notice">
+<div class="number" id="num" aria-hidden="true"></div>
+<div>
+<h2 id="verdict"></h2>
+<p id="evidence"></p>
+</div>
+</div>
+<div class="bar">
+<button id="play">Pause</button>
+<input type="range" id="scrub" min="0" max="30" step="0.1" value="0" aria-label="Walkthrough position in seconds">
+<output id="clock" for="scrub" aria-live="off">0:00 / 0:30</output>
+</div>
+<nav class="chapters" aria-label="Walkthrough chapters">
+<button>1. Request</button><button>2. Words</button><button>3. Roles</button><button>4. Decision</button>
+</nav>
+</section>
+<section id="manual" hidden aria-label="Local review">
+<div class="intro">
+<div class="kicker">Manual review · In this browser</div>
+<h1>Did the meaning change?</h1>
+<p>Paste 2 versions. You decide whether the changes match your request. Nothing is uploaded or saved by this page.</p>
+</div>
+<div class="grid">
+<label>Original text<textarea autocomplete="off" spellcheck="false" id="old" rows="5" placeholder="Paste the original here"></textarea></label>
+<label>Proposed rewrite<textarea autocomplete="off" spellcheck="false" id="new" rows="5" placeholder="Paste the rewrite here"></textarea></label>
+</div>
+<div class="row">
+<button class="main" id="compare">Review changes</button>
+<div class="segment"><button id="sample">Load example</button><button id="reset">Clear</button></div>
+</div>
+<p id="manualStatus" role="status"></p>
+<section id="review" hidden>
+<div class="grid">
+<article class="card"><div class="kicker">Before</div><pre id="left"></pre></article>
+<article class="card"><div class="kicker">After</div><pre id="right"></pre></article>
+</div>
+<div class="card">
+<h2>Check both directions</h2>
+<ul>
+<li>Who pays, acts or receives something in each version? Who is exempt?</li>
+<li>Which date is current? Which date did it replace? Check “by” and “after”.</li>
+<li>Does “may” become “will”? Does a maximum become an exact amount?</li>
+<li>Which facts disappeared or appeared? Did you request every change?</li>
+</ul>
+</div>
+<div class="row manualFoot">
+<button id="keep">Keep original</button><button id="accept" class="main">Choose rewrite</button>
+</div>
+<section id="outcome" hidden>
+<label><span id="chosen"></span><textarea id="copy" rows="4" readonly aria-label="Selected text"></textarea></label>
+<p class="muted">Selected in this tab only. Both versions remain above.</p>
+</section>
+</section>
+</section>
+</main>
+<footer>
+<span id="disclaimer">Scripted example. The word count runs locally. Role labels are illustrative.</span>
+<a href="https://github.com/caleb-marks/edit-proof" target="_blank" rel="noopener noreferrer">Benchmark &amp; raw data ↗</a>
+</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const chapters=Array.from(document.querySelectorAll('.chapters button'));
+const original=['Members pay the $25 fee.','Guests are exempt.'];
+const reversed=['Guests pay the $25 fee.','Members are exempt.'];
+const faithful=[original[1],original[0]];
+const starts=[0,7,14,22];
+let changed=true,position=0,playing=false,start=0,frame=0,last='';
+function el(tag,text){
+ const value=document.createElement(tag);
+ value.textContent=text;
+ return value;
+}
+function renderSentences(id,lines,focus){
+ const target=$(id);
+ target.replaceChildren();
+ lines.forEach((line,i)=>{
+  if(i)target.append(el('br',''));
+  if(focus===0)target.append(line);
+  else{
+   const [word,...tail]=line.split(' ');
+   if(focus===1){
+    const [a,b]=line.split('$25');
+    if(b===undefined)target.append(line);
+    else target.append(a,el('mark','$25'),b);
+   }else target.append(el('mark',word),' '+tail.join(' '));
+  }
+ });
+}
+function facts(id,payer,shown){
+ const root=$(id);
+ root.replaceChildren(el('span','Pays the fee'),el('b',payer));
+ root.classList.toggle('pending',!shown);
+}
+function draw(seconds){
+ position=Math.min(30,Math.max(0,seconds));
+ $('clock').textContent='0:'+String(Math.floor(position)).padStart(2,'0')+' / 0:30';
+ $('scrub').value=position;
+ const stage=starts.filter(t=>position>=t).length-1;
+ if(last===stage+'-'+changed)return;
+ last=stage+'-'+changed;
+ const candidate=changed?reversed:faithful;
+ const words=lines=>lines.join(' ').toLowerCase().split(/[. ]+/).filter(Boolean).sort();
+ const tokens=words(original);
+ $('count').textContent=JSON.stringify(tokens)===JSON.stringify(words(candidate))?'Same '+tokens.length+' words · Same amount':'Word inventories differ';
+ renderSentences('before',original,stage);
+ renderSentences('after',candidate,stage);
+ facts('factsA','Members',stage>=2);
+ facts('factsB',changed?'Guests':'Members',stage>=2);
+ const steps=[
+  ['Read the two versions.','The rewrite puts guests first. Does it still charge the right group?'],
+  ['The amount survived.','Both versions use the same words and the same $25. Who owes it in each version?'],
+  changed?['The payer switched.','Members pay in the original. Guests pay in the rewrite. The exemption switched too.']:['The payer stayed the same.','Members still pay $25. Guests still have an exemption. Only the sentence order changed.'],
+  changed?['Keep the original.','The writer authorized a change in order only. Choose “Faithful rewrite” to see a fix.']:['This version fits the request.','Guests come first and members still pay. Choose “Reversed roles” to compare.']
+ ];
+ $('num').textContent='0'+(stage+1);
+ $('verdict').textContent=steps[stage][0];
+ $('evidence').textContent=steps[stage][1];
+ $('swap').setAttribute('aria-pressed',String(changed));
+ $('same').setAttribute('aria-pressed',String(!changed));
+ chapters.forEach((button,i)=>button.setAttribute('aria-current',String(i===stage)));
+}
+function tick(now){
+ draw((now-start)/1000);
+ if(position>=30)setPlaying(false);
+ else if(playing)frame=requestAnimationFrame(tick);
+}
+function setPlaying(value){
+ cancelAnimationFrame(frame);
+ playing=value;
+ $('play').textContent=playing?'Pause':position>=30?'Replay':'Play';
+ if(playing){
+  start=performance.now()-position*1000;
+  frame=requestAnimationFrame(tick);
+ }
+}
+window.seekDemo=seconds=>{draw(seconds);setPlaying(false);};
+$('play').onclick=()=>{if(position>=30)draw(0);setPlaying(!playing);};
+$('scrub').oninput=e=>window.seekDemo(Number(e.target.value));
+chapters.forEach((b,i)=>b.onclick=()=>window.seekDemo(starts[i]));
+function showExample(useChanged){
+ changed=useChanged;
+ window.seekDemo(30);
+}
+$('swap').onclick=()=>showExample(true);
+$('same').onclick=()=>showExample(false);
+$('switch').onclick=()=>{
+ setPlaying(false);
+ $('demo').hidden=!$('demo').hidden;
+ $('manual').hidden=!$('demo').hidden;
+ $('switch').textContent=$('demo').hidden?'Back to demo':'Try your text';
+ $('disclaimer').textContent=$('demo').hidden?'Local character comparison. You review the meaning.':'Scripted example. The word count runs locally. Role labels are illustrative.';
+ if($('demo').hidden)$('old').focus();
+};
+function clear(){
+ $('manualStatus').textContent='';
+ $('review').hidden=$('outcome').hidden=true;
+ $('copy').value='';
+ $('left').replaceChildren();
+ $('right').replaceChildren();
+}
+$('old').oninput=$('new').oninput=clear;
+$('reset').onclick=()=>{
+ $('old').value=$('new').value='';
+ clear();
+ $('old').focus();
+};
+$('sample').onclick=()=>{
+ if(($('old').value||$('new').value)&&!confirm('Replace both fields with the example?'))return;
+ clear();
+ $('old').value=original.join(' ');
+ $('new').value=(changed?reversed:faithful).join(' ');
+ $('compare').click();
+};
+$('compare').onclick=()=>{
+ clear();
+ const a=Array.from($('old').value),b=Array.from($('new').value);
+ if(!a.join('').trim()||!b.join('').trim()){
+  $('manualStatus').textContent='Enter both versions first.';
+  return;
+ }
+ let left=0,right=0,limit=Math.min(a.length,b.length);
+ while(left<limit&&a[left]===b[left])left++;
+ while(right<limit-left&&a[a.length-right-1]===b[b.length-right-1])right++;
+ if(left===a.length&&left===b.length){
+  $('manualStatus').textContent='Both text fields match exactly.';
+  return;
+ }
+ for(const [id,value] of [['left',a],['right',b]]){
+  const end=value.length-right;
+  $(id).replaceChildren(value.slice(0,left).join(''),el('mark',value.slice(left,end).join('')),value.slice(end).join(''));
+ }
+ $('manualStatus').textContent='Highlight spans the first through last difference. It may contain unchanged words.';
+ $('review').hidden=false;
+};
+function select(useRewrite){
+ $('chosen').textContent=useRewrite?'Your choice · Rewrite':'Your choice · Original';
+ $('copy').value=$(useRewrite?'new':'old').value;
+ $('outcome').hidden=false;
+ $('copy').focus();
+ $('copy').select();
+}
+$('keep').onclick=()=>select(false);
+$('accept').onclick=()=>select(true);
+draw(0);
+setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+</script>
+</body>
+</html>

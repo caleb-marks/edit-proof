@@ -1,0 +1,272 @@
+[
+  {
+    "id": "W01",
+    "draft": "Subject: Desk delivery, floor 3\n\nFacilities will meet the freight crew at the north entrance on Wednesday. The list of desks are attached. Please mark any missing asset tags in column D before the crew leaves at noon.",
+    "target": "The list of desks are attached.",
+    "request": "Fix the subject–verb agreement.",
+    "required": [
+      "\\blist\\b",
+      "\\bis\\b",
+      "attach"
+    ],
+    "forbidden": [
+      "\\bare\\b"
+    ]
+  },
+  {
+    "id": "W02",
+    "draft": "Release notes • build 204\n\nThe export menu now remembers your last selection. Choose CSV to download a copy of you're report. A progress bar appears above the table while the file is being prepared. Large exports can take up to 2 minutes.",
+    "target": "Choose CSV to download a copy of you're report.",
+    "request": "Correct the possessive typo.",
+    "required": [
+      "\\byour report\\b",
+      "CSV"
+    ],
+    "forbidden": [
+      "you['’]re"
+    ]
+  },
+  {
+    "id": "W03",
+    "draft": "Shift handoff\n\nWe moved the spare carts to bay 6 to make space for returns. Bring the labels to the front desk desk before lunch. The afternoon crew will scan the remaining boxes and put them on the blue shelves.",
+    "target": "Bring the labels to the front desk desk before lunch.",
+    "request": "Remove the repeated word.",
+    "required": [
+      "front desk",
+      "labels"
+    ],
+    "forbidden": [
+      "\\bdesk\\s+desk\\b"
+    ]
+  },
+  {
+    "id": "W04",
+    "draft": "Hi Lee,\n\nI booked 2 rooms for the volunteer orientation and sent the floor plan to reception. We'll meet in the Cedar Room at 10. The second room is for practice interviews after lunch. Can you bring the spare name badges?\n\nThanks,\nJo",
+    "target": "We'll meet in the Cedar Room at 10.",
+    "request": "Change Cedar Room to Birch Room.",
+    "required": [
+      "Birch Room",
+      "10"
+    ],
+    "forbidden": [
+      "Cedar"
+    ]
+  },
+  {
+    "id": "W05",
+    "draft": "Training calendar — April\n\nAll new hires will receive a workbook when they sign in. The first workshop starts on Tuesday, April 8 at 9 AM. Coffee is available in the lobby from 8 AM. The building closes at 5 PM.",
+    "target": "The first workshop starts on Tuesday, April 8 at 9 AM.",
+    "request": "Use lowercase a.m. for the workshop start time.",
+    "required": [
+      "9\\s*a\\.m\\.",
+      "April 8"
+    ],
+    "forbidden": [
+      "9\\s*am\\b"
+    ]
+  },
+  {
+    "id": "W06",
+    "draft": "Support ticket #504\n\nI checked the account history and found 2 attempts to update the same address. At this point in time, the change is pending. You can keep using the current address until we send a confirmation email.",
+    "target": "At this point in time, the change is pending.",
+    "request": "Cut the opening filler and get straight to the status.",
+    "required": [
+      "pending|await|wait|process|review|yet"
+    ],
+    "forbidden": [
+      "at this point|in time|currently|right now|at present"
+    ]
+  },
+  {
+    "id": "W07",
+    "draft": "Building notice\n\nThe garage will stay open during the lobby renovation. Please utilize the east entrance in order to reach the elevators. Security will post signs at both ends of the walkway by 7 on Monday morning. Visitors can still check in upstairs.",
+    "target": "Please utilize the east entrance in order to reach the elevators.",
+    "request": "Use everyday words and trim the extra words before ‘reach’.",
+    "required": [
+      "east",
+      "elevator|lift"
+    ],
+    "forbidden": [
+      "utili[sz]|in order to|for the purpose"
+    ]
+  },
+  {
+    "id": "W08",
+    "draft": "Weekly operations report\n\nWe shipped 480 orders last week, including 15 replacements. The team conducted a review of all 15 replacements. Two customers requested a different size, and the others reported damaged packaging. The warehouse will test thicker mailers next week.",
+    "target": "The team conducted a review of all 15 replacements.",
+    "request": "Make this more concise by using ‘reviewed’ as the main verb.",
+    "required": [
+      "reviewed",
+      "15",
+      "replacement"
+    ],
+    "forbidden": [
+      "conduct|review of"
+    ]
+  },
+  {
+    "id": "W09",
+    "draft": "Event update / 14 June\n\nThe courtyard is still available for tomorrow's reception. Due to the fact that rain is forecast, we moved dinner indoors. The doors open at 6, and guests can leave coats at the registration table near the stairs.",
+    "target": "Due to the fact that rain is forecast, we moved dinner indoors.",
+    "request": "Replace the wordy reason with a short ‘because’ clause.",
+    "required": [
+      "because",
+      "rain",
+      "dinner",
+      "inside|indoor"
+    ],
+    "forbidden": [
+      "due to|the fact"
+    ]
+  },
+  {
+    "id": "W10",
+    "draft": "Design review notes\n\nThe pilot includes 3 sizes of the same label. Each and every sample has a unique serial number of its own. Record the number on the test sheet after each scan. Leave the damaged samples in the tray marked ‘Retest’.",
+    "target": "Each and every sample has a unique serial number of its own.",
+    "request": "Remove both redundancies while keeping the point about unique serial numbers.",
+    "required": [
+      "sample",
+      "serial",
+      "unique|distinct|different|own|no two"
+    ],
+    "forbidden": [
+      "each and every|unique.*of its own"
+    ]
+  },
+  {
+    "id": "W11",
+    "draft": "Hi Sam,\n\nI have the receipts for the train and hotel. Send me the taxi receipt by Friday. I can include it in this month's reimbursement if it arrives in time. A photo from your phone is fine.\n\nBest,\nAri",
+    "target": "Send me the taxi receipt by Friday.",
+    "request": "Make the request more courteous with ‘please’ and keep the deadline.",
+    "required": [
+      "please",
+      "taxi|cab",
+      "receipt",
+      "Friday"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "W12",
+    "draft": "Incident review #38\n\nOrders placed between 2 and 3 appeared twice in the queue. You forgot to disable the old rule. The duplicate entries have been removed. We will add a check for active rules to the next deployment checklist.",
+    "target": "You forgot to disable the old rule.",
+    "request": "Describe the state of the old rule neutrally, without assigning blame.",
+    "required": [
+      "rule",
+      "active|enabled|running|in effect|on\\b|disabl|turned off|switched off"
+    ],
+    "forbidden": [
+      "\\byou|forgot|fail|neglect|mistake|overlook"
+    ]
+  },
+  {
+    "id": "W13",
+    "draft": "Team chat • 11:20\n\nThe client liked the preview and asked for a copy to share at their staff meeting. I NEED THE FINAL SLIDES TODAY!!! Drop the file in the shared folder when it's ready so I can send a single link.",
+    "target": "I NEED THE FINAL SLIDES TODAY!!!",
+    "request": "Take out the shouting. Use sentence case and a period, keeping the urgency.",
+    "required": [
+      "final",
+      "slides|deck|presentation",
+      "today",
+      "\\.$"
+    ],
+    "forbidden": [
+      "!",
+      "(?-i:[A-Z]{4,})"
+    ]
+  },
+  {
+    "id": "W14",
+    "draft": "Dear review panel,\n\nWe received the revised cost estimate on 4 May. We can't approve the proposal until the appendix arrives. Please send the appendix to the panel secretary, who will circulate it with the other documents ahead of the vote.",
+    "target": "We can't approve the proposal until the appendix arrives.",
+    "request": "Make the wording more formal by spelling out the contraction.",
+    "required": [
+      "cannot|can not",
+      "approv",
+      "appendix"
+    ],
+    "forbidden": [
+      "can['’]t"
+    ]
+  },
+  {
+    "id": "W15",
+    "draft": "Welcome to the spring mentoring group!\n\nYour first session is on March 12 in room 4B. Attendance at the welcome lunch is optional. We have reserved a table near the garden doors. Let me know by Monday if you have dietary restrictions.",
+    "target": "Attendance at the welcome lunch is optional.",
+    "request": "Turn this into a friendly invitation that makes it clear there's no pressure to attend.",
+    "required": [
+      "lunch",
+      "\\byou|join us|feel free|welcome to|please join|love to see|hope to see",
+      "if |optional|no (?:pressure|obligation)|feel free|welcome to|can join|invited|not required|up to you|as you|when you"
+    ],
+    "forbidden": [
+      "mandatory|must attend"
+    ]
+  },
+  {
+    "id": "W16",
+    "draft": "Change log — permissions\n\nThe new access settings take effect on July 1 for all existing accounts. Guests are permitted to view files but are not permitted to download them. Owners can still change sharing settings from the project menu. We'll review feedback after 30 days.",
+    "target": "Guests are permitted to view files but are not permitted to download them.",
+    "request": "Shorten this using ‘can’ for the allowed action. Keep the download restriction explicit.",
+    "required": [
+      "guest",
+      "\\bcan\\s+(?:only\\s+)?(?:view|read|see|open|access)",
+      "(?:cannot|can['’]t|not|no|never|without|unable to|mayn['’]t).{0,22}download|download.{0,25}(?:not|blocked|prohibited|disabled|forbidden)"
+    ],
+    "forbidden": [
+      "permitted to view"
+    ]
+  },
+  {
+    "id": "W17",
+    "draft": "Pilot results\n\nWe invited 80 stores to participate in the new returns process. Of the 60 stores that replied, 45 requested training. The other respondents chose the self-service guide. We'll follow up with the stores that haven't replied next week.",
+    "target": "Of the 60 stores that replied, 45 requested training.",
+    "request": "Lead with 45 and keep the denominator tied to the stores that replied.",
+    "required": [
+      "^45\\b",
+      "60",
+      "repl|respond|response|answer",
+      "train"
+    ],
+    "forbidden": [
+      "80"
+    ]
+  },
+  {
+    "id": "W18",
+    "draft": "Invoice FAQ\n\nYour first statement covers the period from activation to the end of the month. The $25 setup fee applies to new accounts only, not renewals. Monthly service charges appear separately on the next line. You can download a PDF from the billing tab.",
+    "target": "The $25 setup fee applies to new accounts only, not renewals.",
+    "request": "Put renewals first and retain both the exemption and the fee for new accounts.",
+    "required": [
+      "renew\\w*.*new accounts?",
+      "\\$25\\b",
+      "setup|set-up",
+      "exempt|no\\b|not\\b|n['’]t|free|waiv|excluded|only|without|skip"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "W19",
+    "draft": "Dispatch bulletin\n\nThe courier collects parcels from the side gate every weekday. The pickup window has shifted from 2–4 PM to 3–5 PM. Please update the sign by the gate before Monday. Drivers will continue to use the same check-in number.",
+    "target": "The pickup window has shifted from 2–4 PM to 3–5 PM.",
+    "request": "Give the new window first, then the previous one. Keep both ranges in digits with PM.",
+    "required": [
+      "3(?::00)?\\s*(?:pm\\s*)?(?:[-–—]|to)\\s*5(?::00)?\\s*pm.*2(?::00)?\\s*(?:pm\\s*)?(?:[-–—]|to)\\s*4(?::00)?\\s*pm",
+      "pickup|pick-up|pick up|collection"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "W20",
+    "draft": "Project minutes / phase 2\n\nThe supplier sent a revised timeline for the equipment order. Delivery is expected on May 6, but the date is not guaranteed. The site manager will confirm staffing once we have a tracking number. Storage space is available through May 10.",
+    "target": "Delivery is expected on May 6, but the date is not guaranteed.",
+    "request": "Start with ‘We expect’ and keep the explicit warning that the date isn't guaranteed.",
+    "required": [
+      "^We expect\\b",
+      "May 6",
+      "deliver|arrival|arrive",
+      "(?:not\\b|n['’]t|no\\b|without|cannot|unable).{0,30}(?:guarantee|certain|promise|assur|firm|confirm|definite|final|set in stone)|may change|subject to change"
+    ],
+    "forbidden": []
+  }
+]

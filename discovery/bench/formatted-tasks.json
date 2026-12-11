@@ -1,0 +1,268 @@
+[
+  {
+    "id": "F01",
+    "draft": "Subject: Welcome kits\n\nHi Morgan,\n\nThe first shipment arrived this morning. We have enough folders and pens for the whole group.\n\n- Please seperate the blue badges from the white ones.\n- Set a kit on every chair before lunch.\n- Leave spare supplies at the front desk.\n\nThanks for covering the room while I meet the new hires downstairs.\n\nDev",
+    "target": "Please seperate the blue badges from the white ones.",
+    "request": "Fix the spelling of the verb and leave everything else as written.",
+    "required": [
+      "^Please separate the blue badges from the white ones\\.$"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "F02",
+    "draft": "Re: Weekend coverage\n\n> Is there a way to check who has the closing shift?\n> I need to arrange a ride home.\n\nSure, the schedule is in the staff folder under Weekend Rotations. The new hours is posted on the break room door too.\n\nIf the link gives you trouble, call the front desk and ask for Jo.",
+    "target": "The new hours is posted on the break room door too.",
+    "request": "Correct the subject-verb agreement only.",
+    "required": [
+      "^The new hours are posted on the break room door too\\.$"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "F03",
+    "draft": "Facilities ticket\nLocation: Studio B\nPriority: Routine\n\nDescription\nThe light above the the sink keeps blinking.\nThe other two lights are working fine. We moved the drawing table closer to the windows for the afternoon class.\n\nAccess\nThe instructor has a key and can let you in between classes. Please check in at reception first.",
+    "target": "The light above the the sink keeps blinking.",
+    "request": "Delete the accidentally repeated word. Keep the remaining text intact.",
+    "required": [
+      "^The light above the sink keeps blinking\\.$"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "F04",
+    "draft": "Design review | Thursday\nHost: Maren\n\n1. Look at the revised labels.\n2. Compare the artists sketches with the mockup.\n3. Pick a version for the print sample.\n\nBring the original package so we can compare the colors under the conference room lights. We have the space until noon and the printer is expecting our decision after lunch.",
+    "target": "Compare the artists sketches with the mockup.",
+    "request": "Add the missing possessive apostrophe. The sketches belong to one artist. Keep the rest unchanged.",
+    "required": [
+      "^Compare the artist['’]s sketches with the mockup\\.$"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "F05",
+    "draft": "# Dispatch notes\n\nRoute | Driver | Load\nNorth | Priya | Crates\nWest | Omar | Boxes\n\nBoth drivers have the updated directions. The alley entrance will stay closed until the paving crew finishes tomorrow.\n\nCan you check the fuel cards before the drivers leave.\nI will leave the delivery receipts in the tray next to the radio for you to collect.",
+    "target": "Can you check the fuel cards before the drivers leave.",
+    "request": "Change only the final punctuation to make this a question.",
+    "required": [
+      "^Can you check the fuel cards before the drivers leave\\?$"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "F06",
+    "draft": "Hi team,\n\nOur new catalog is ready for a final check. Open the shared preview and choose your department from the menu.\n\nQuick checklist\n[ ] Conduct a verification of the prices.\n[ ] Check the spelling of each product name.\n[ ] Flag any missing photographs.\n\nPut your comments directly on the preview so we can review them together tomorrow.",
+    "target": "Conduct a verification of the prices.",
+    "request": "Use a direct verb like check or verify and keep the reference to prices. Remove the wordy opening.",
+    "required": [
+      "\\b(check|verify|confirm|review|validate|compare|inspect|double-check)\\b",
+      "\\bpric(es?|ing)\\b"
+    ],
+    "forbidden": [
+      "conduct|verification"
+    ]
+  },
+  {
+    "id": "F07",
+    "draft": "Room booking FAQ\n\nQ: Where can I see which rooms are open?\nA: The calendar by the elevator shows today's bookings.\n\nQ: How do I hold a room?\nA: Utilize the booking form to reserve a room.\n\nFor meetings with visitors, send their names to reception ahead of time so the desk can print badges before they arrive.",
+    "target": "Utilize the booking form to reserve a room.",
+    "request": "Replace utilize with use. Keep the booking form and the purpose of reserving a room.",
+    "required": [
+      "\\buse\\b",
+      "booking form",
+      "\\b(reserv\\w*|book|hold|secure)\\b",
+      "\\broom\\b"
+    ],
+    "forbidden": [
+      "utiliz|utilis"
+    ]
+  },
+  {
+    "id": "F08",
+    "draft": "Monday update • Warehouse\n\nDone\n- Replaced the cracked bins near receiving.\n- Printed labels for the new shelves.\n\nComing up\n- The move will commence on Wednesday.\n- Walk the new route with the evening crew.\n\nThe loading dock will stay open during the work. Anyone picking up supplies can still use the side entrance as usual.",
+    "target": "The move will commence on Wednesday.",
+    "request": "Say when the move starts using start or begin instead of commence. Keep Wednesday.",
+    "required": [
+      "\\b(start\\w*|begi\\w*)\\b",
+      "\\b(move|moving|relocation|relocating)\\b",
+      "\\b(wed|weds|wednesday)\\b"
+    ],
+    "forbidden": [
+      "commenc"
+    ]
+  },
+  {
+    "id": "F09",
+    "draft": "From the help desk\n\n> My headset works on calls but I can't hear the training videos.\n\nTry opening a video in a different browser first. In the event that the issue persists, contact support.\n\nInclude the name of your browser and the title of the video in your reply. That will help us reproduce the issue here.\n\nThanks,\nKit",
+    "target": "In the event that the issue persists, contact support.",
+    "request": "Start with If, keep the instruction to contact support if the problem continues, and use everyday words for persists.",
+    "required": [
+      "^if\\b",
+      "support",
+      "contact|reach|call|email|message|tell|notify|get in touch|let .*know|talk|write|ask",
+      "continu|still|again|remain|keeps?|go away|ongoing|doesn.t (work|stop)|does not (work|stop)|lasts|happens|won.t stop"
+    ],
+    "forbidden": [
+      "persist|in the event"
+    ]
+  },
+  {
+    "id": "F10",
+    "draft": "Volunteer orientation\n\nArrival\nSign in at the welcome table and collect a name tag. Our coordinator will show you where to store your bag.\n\nDeparture\nReturn your apron prior to leaving.\nDrop your name tag in the basket by the exit.\n\nQuestions\nAsk the coordinator in the blue vest if you need help during your shift.",
+    "target": "Return your apron prior to leaving.",
+    "request": "Replace prior to with before. Keep the instruction to return the apron before leaving.",
+    "required": [
+      "\\bbefore\\b",
+      "apron",
+      "return|give .*back|hand .*in|hand .*back|bring .*back|turn .*in|drop .*off",
+      "leav|go\\b|depart|head out|exit|sign out"
+    ],
+    "forbidden": [
+      "prior"
+    ]
+  },
+  {
+    "id": "F11",
+    "draft": "Hey Lee,\n\nThe photographer is putting together a short feature on our bakery. She wants to include a few pictures of the morning crew.\n\nNeeded for the feature\n* Send me the photos.\n* Check that everyone pictured has signed a release.\n\nI can handle the captions and send the finished package over to her.\n\nSam",
+    "target": "Send me the photos.",
+    "request": "Make this a polite question that includes please and asks for the photos.",
+    "required": [
+      "\\bplease\\b",
+      "photo|picture|image|shot|pics\\b",
+      "send|share|forward|pass|provide|get|give|email|have|receive|upload",
+      "\\?$"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "F12",
+    "draft": "Re: Travel folder\n\n> Did you get everything you needed for the conference?\n\nI found the hotel confirmation and the train tickets in the folder this morning. You forgot the taxi receipt.\n\nCould you add it when you have a minute? I want to get the reimbursement form ready before our next trip.\n\nBest,\nAsh",
+    "target": "You forgot the taxi receipt.",
+    "request": "State that the taxi receipt is missing in a neutral way. Leave out any reference to the reader or who forgot it.",
+    "required": [
+      "taxi|cab\\b",
+      "receipt",
+      "miss|absent|lack|not\\b|n['’]t\\b|no\\b|yet|still need|left out|unavailable|outstanding|omitted"
+    ],
+    "forbidden": [
+      "\\byou\\w*\\b|forg[oe]|fail|blame"
+    ]
+  },
+  {
+    "id": "F13",
+    "draft": "Workshop feedback\nSession: Introduction to ceramics\nInstructor: Taylor\n\nWhat worked\nThe demonstration made it easy to follow along. Everyone had a chance to try the wheel and ask questions.\n\nSuggestions\nThe instructions are awful.\nAn extra copy of the diagram at each table would also help people who sit farther from the screen.",
+    "target": "The instructions are awful.",
+    "request": "Turn the criticism into a constructive request for clearer instructions. Include please and drop awful.",
+    "required": [
+      "please",
+      "instruction|direction|step|guidance",
+      "clear|clarif|easier|simpl|more detail|understand|less confusing"
+    ],
+    "forbidden": [
+      "awful"
+    ]
+  },
+  {
+    "id": "F14",
+    "draft": "Subject: Fundraiser recap\n\nHi Alex,\n\nI received the spreadsheet.\nYour notes helped me match each donation to the right sponsor.\n\nTotals so far\n- 18 gift baskets\n- 6 restaurant vouchers\n- 4 museum passes\n\nThe committee will meet on Friday to decide how to group the prizes for the auction.\n\nSee you there,\nCameron",
+    "target": "I received the spreadsheet.",
+    "request": "Add warmth by thanking Alex for sending the spreadsheet. Use thanks or thank you and name the spreadsheet.",
+    "required": [
+      "\\b(thanks|thank you)\\b",
+      "spreadsheet",
+      "sen[dt]|shar|forward|provid|pass|email|getting|giving"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "F15",
+    "draft": "Front desk handoff / Evening\n\nThe visitors from the regional office have checked in. Their luggage is stored in the small room behind the counter.\n\nBefore you close\n1. LOCK THE STORAGE ROOM NOW!\n2. Put the key back in the lockbox.\n3. Switch off the lights behind the counter.\n\nEnjoy your evening and see you tomorrow!",
+    "target": "LOCK THE STORAGE ROOM NOW!",
+    "request": "Use a calm, polite sentence with please. Keep the instruction to lock the storage room now. Drop the exclamation point and all caps.",
+    "required": [
+      "please",
+      "\\block\\b",
+      "storage room",
+      "now|immediately|right away|at once|straight away|straightaway|without delay",
+      "(?-i:[a-z])"
+    ],
+    "forbidden": [
+      "!"
+    ]
+  },
+  {
+    "id": "F16",
+    "draft": "Catering order\nEvent: Staff breakfast\nDelivery: Main lobby\n\nItem | Quantity\nBagels | 24\nMuffins | 12\n\nWe need the bagels split into 16 plain and 8 sesame.\nPlease pack the spreads separately and include a serving knife for each container. The lobby attendant can direct the driver to the kitchen if the event team is still setting up.",
+    "target": "We need the bagels split into 16 plain and 8 sesame.",
+    "request": "Start with Pack and give the bagel counts in digits. Keep 16 plain and 8 sesame.",
+    "required": [
+      "^pack\\b",
+      "\\b16\\s+plain\\b",
+      "\\b8\\s+sesame\\b",
+      "bagel"
+    ],
+    "forbidden": [
+      "\\b(?!(?:16|8)\\b)\\d+"
+    ]
+  },
+  {
+    "id": "F17",
+    "draft": "Field trip plan\n\nMorning\nMeet at the school entrance and check attendance before boarding the bus.\n\nLunch\nEat outside only if the courtyard is dry.\nThe museum has reserved tables in the cafeteria as a backup. Keep your group together while we walk over from the exhibit hall.\n\nAfternoon\nReturn to the main gallery for the guided tour.",
+    "target": "Eat outside only if the courtyard is dry.",
+    "request": "Put the condition first by starting with Only if. Preserve the rule that eating outside requires a dry courtyard.",
+    "required": [
+      "^only if\\b",
+      "courtyard",
+      "\\bdry\\b",
+      "eat|lunch|dine|meal|picnic",
+      "outside|outdoor|open air|al fresco"
+    ],
+    "forbidden": [
+      "\\bwet\\b|unless|isn['’]t|not dry"
+    ]
+  },
+  {
+    "id": "F18",
+    "draft": "To: Studio leads\nSubject: Equipment loans\n\nThe camera kits are ready for checkout. Each kit comes with a charger, a spare battery and a shoulder strap.\n\nLoan limits\n- The maximum loan period is three days per kit.\n- Return everything to the equipment desk in person.\n\nWe will check the contents with you and give you a copy of the return slip.",
+    "target": "The maximum loan period is three days per kit.",
+    "request": "Start with Borrow and use the digit 3. Make clear that 3 days is the maximum for each kit.",
+    "required": [
+      "^borrow\\b",
+      "\\b3[ -]days?\\b",
+      "\\bkits?\\b",
+      "up to|at most|maximum|max\\b|no (more|longer) than|limit|or less|or fewer|or shorter"
+    ],
+    "forbidden": [
+      "at least|minimum|\\bthree\\b"
+    ]
+  },
+  {
+    "id": "F19",
+    "draft": "Print request / Spring program\n\nPaper: Matte\nSize: Letter\nCopies: 80\n\nSpecial instructions\nWait for the director's approval before printing.\nThe director will send the approval by email after the proof has been reviewed. I will be at the rehearsal all afternoon and can answer questions by phone.\n\nPickup\nLeave the finished programs at the box office.",
+    "target": "Wait for the director's approval before printing.",
+    "request": "Start with Print only after and keep the director's approval as the condition.",
+    "required": [
+      "^print only after\\b",
+      "director",
+      "approv|signs? off|signed off|sign.off|go.ahead|green light|okays?|permission|consent|authoriz|authoris"
+    ],
+    "forbidden": [
+      "without|unless"
+    ]
+  },
+  {
+    "id": "F20",
+    "draft": "Shift swap request\n\n> Could you remind me when the desk needs coverage?\n> I can probably cover part of the afternoon.\n\nCoverage at the desk is needed from 1 PM to 4 PM on Friday.\nJordan will take over after that and stay until closing.\n\nTasks during the shift\n- Greet visitors and issue passes.\n- Keep the lobby clear for the afternoon deliveries.\n\nThanks,\nRory",
+    "target": "Coverage at the desk is needed from 1 PM to 4 PM on Friday.",
+    "request": "Lead with Friday and keep the desk coverage window from 1 PM to 4 PM. Use digits and mark both times as PM.",
+    "required": [
+      "^friday\\b",
+      "desk",
+      "cover|staff|need|help|shift|work|man\\b|attend|watch",
+      "\\b1(?::00)?\\s*p\\.?m\\.?.*?\\b4(?::00)?\\s*p\\.?m"
+    ],
+    "forbidden": [
+      "\\ba\\.?m\\b"
+    ]
+  }
+]
